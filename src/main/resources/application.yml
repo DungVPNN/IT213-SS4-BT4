@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: incident-stream
+  ai:
+    openai:
+      # API key doc tu bien moi truong OPENAI_API_KEY.
+      # Neu dung model tuong thich OpenAI khac (vd: local LLM, DeepSeek...),
+      # doi them base-url tuong ung.
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          # Gia tri mac dinh; se bi ghi de boi tham so dong cap-request.
+          temperature: 0.5
+          max-tokens: 1000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.rikkei.incidentstream: DEBUG
